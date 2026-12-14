@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="naver-site-verification" content="3e638c11aa6208e1c5df4d1443ff16a61069bca8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>생활 계산기 툴박스 | 느린작가의 웹툴</title>
+<meta name="description" content="설치 없이 브라우저에서 바로 쓰는 생활 계산기 모음. 2027 테슬라 실구매가 계산기를 비롯한 웹툴을 한곳에서 열어 보세요.">
+<link rel="canonical" href="https://kcm1669.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="생활 계산기 툴박스">
+<meta property="og:title" content="생활 계산기 툴박스">
+<meta property="og:description" content="설치 없이 브라우저에서 바로 쓰는 생활 계산기 모음. 필요한 툴을 골라 바로 계산해 보세요.">
+<meta property="og:url" content="https://kcm1669.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="생활 계산기 툴박스">
+<meta name="twitter:description" content="설치 없이 브라우저에서 바로 쓰는 생활 계산기 모음.">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --card-sub: #f0f2f5;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #e11d48;
+    --accent-soft: #ffe4e6;
+    --accent-text: #be123c;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f17;
+      --card: #151c28;
+      --card-sub: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #2a364a;
+      --accent: #fb7185;
+      --accent-soft: rgba(251, 113, 133, 0.16);
+      --accent-text: #fda4af;
+      --teal: #5eead4;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 16px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  header.top { margin-bottom: 22px; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .lead {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  @media (min-width: 620px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  .tool {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 16px 14px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s, transform .15s;
+  }
+  a.tool:hover, a.tool:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    outline: none;
+  }
+  .tool-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .tool-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .badge {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-live { color: var(--teal); background: var(--teal-soft); }
+  .badge-soon { color: var(--muted); background: var(--card-sub); border: 1px solid var(--border); }
+  .tool-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .tool-foot {
+    margin-top: auto;
+    padding-top: 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+  .tool.soon {
+    background: var(--card);
+    opacity: .62;
+    cursor: default;
+    box-shadow: none;
+  }
+  .tool.soon .tool-foot { color: var(--muted); font-weight: 600; }
+
+  /* 광고 영역: 승인 후 카드 사이 주석 위치에 광고 코드를 넣으면 됩니다. */
+  .ad-slot {
+    margin: 16px 0;
+    min-height: 90px;
+  }
+
+  footer.foot {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--border); }
+  footer.foot a:hover { color: var(--accent-text); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="eyebrow">느린작가의 웹툴</span>
+    <h1>생활 계산기 툴박스</h1>
+    <p class="lead">설치 없이 브라우저에서 바로 쓰는 계산기 모음입니다. 필요한 툴을 골라 바로 계산해 보세요.</p>
+  </header>
+
+  <main>
+    <div class="cards">
+
+      <!-- 새 툴 카드: 아래 블록 복사 -->
+      <!--
+      <a class="tool" href="툴폴더/">
+        <div class="tool-head">
+          <h2 class="tool-title">툴 이름</h2>
+          <span class="badge badge-live">사용 가능</span>
+        </div>
+        <p class="tool-desc">한 줄 설명.</p>
+        <span class="tool-foot">열기 →</span>
+      </a>
+      -->
+
+      <a class="tool" href="https://kcm1669.github.io/tesla-calc/tesla/">
+        <div class="tool-head">
+          <h2 class="tool-title">2027 테슬라 실구매가 계산기</h2>
+          <span class="badge badge-live">사용 가능</span>
+        </div>
+        <p class="tool-desc">트림·외장·인테리어 색상과 지역별 보조금, 전환지원금, 취득세를 반영한 실구매가를 계산합니다.</p>
+        <span class="tool-foot">열기 →</span>
+      </a>
+
+      <!-- AdSense 자리 (카드 사이) — 승인 후 광고 스크립트를 이 주석 자리에 넣습니다 -->
+
+      <!-- 새 툴 카드: 아래 블록 복사 (준비 중 항목 예시) -->
+      <!--
+      <div class="tool soon" aria-disabled="true">
+        <div class="tool-head">
+          <h2 class="tool-title">툴 이름</h2>
+          <span class="badge badge-soon">준비 중</span>
+        </div>
+        <p class="tool-desc">한 줄 설명.</p>
+        <span class="tool-foot">준비 중</span>
+      </div>
+      -->
+
+      <div class="tool soon" aria-disabled="true">
+        <div class="tool-head">
+          <h2 class="tool-title">단위 환산기</h2>
+          <span class="badge badge-soon">준비 중</span>
+        </div>
+        <p class="tool-desc">길이·무게·온도·부피 같은 단위를 빠르게 바꿔 주는 환산기를 준비하고 있습니다.</p>
+        <span class="tool-foot">준비 중</span>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 느린작가</span>
+    <span>만든 이야기와 여행 기록은 <a href="https://run7.tistory.com" target="_blank" rel="noopener">느린작가 블로그</a>에 있습니다.</span>
+  </footer>
+
+</div>
+</body>
+</html>

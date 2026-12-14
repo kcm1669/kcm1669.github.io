@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kcm1669.github.io/sitemap.xml
